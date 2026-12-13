@@ -5,6 +5,5 @@ test-results/
 playwright-report/
 .env*
 
-# Documentos internos: repositório público exige revisão antes de incluir
-docs/FASE_0_DIAGNOSTICO.md
-docs/PROMPT_WEBSITE_CAMPO_MINADO_EVOLUTION.md
+# Documentos internos, fora do repositório público
+docs/
