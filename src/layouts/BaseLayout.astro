@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/montserrat';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import SEOHead from '@/components/layout/SEOHead.astro';
+import { localeMeta, type Locale } from '@/i18n/config';
+import { getDictionary, type Page } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  noindex?: boolean;
+}
+
+const { locale, page, noindex = false } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].lang}>
+  <head>
+    <SEOHead locale={locale} page={page} {...t.meta[page]} />
+    {
+      // Sem o pré-carregamento, a troca de fonte desloca o texto já exibido.
+      [interLatin, montserratLatin].map((href) => (
+        <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+      ))
+    }
+    {noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#content"
+      class="sr-only z-30 rounded-button bg-primary px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      {t.common.skipToContent}
+    </a>
+    <Header locale={locale} page={page} />
+    <main id="content" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} page={page} />
+  </body>
+</html>

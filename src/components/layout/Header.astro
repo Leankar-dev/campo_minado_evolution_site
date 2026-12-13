@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/brand/logo.png';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary, localizedPath, type Page } from '@/i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+
+const { locale, page } = Astro.props;
+const t = getDictionary(locale);
+const links = [
+  { label: t.nav.demo, href: localizedPath(locale, 'home', 'demo') },
+  { label: t.nav.features, href: localizedPath(locale, 'home', 'features') },
+  { label: t.nav.faq, href: localizedPath(locale, 'faq'), page: 'faq' },
+  { label: t.nav.support, href: localizedPath(locale, 'support'), page: 'support' },
+];
+---
+
+<header class="sticky top-0 z-20 border-b border-border bg-bg/95 backdrop-blur">
+  <!-- "max-[20rem]" só vale com o texto ampliado: rem segue a fonte do navegador. -->
+  <div class="container-page flex h-18 items-center gap-2 max-[20rem]:gap-1">
+    <a
+      href={localizedPath(locale, 'home')}
+      class="mr-auto shrink-0 rounded-cell"
+    >
+      <Image
+        src={logo}
+        alt={`${site.name}: ${t.nav.home}`}
+        height={56}
+        width={103}
+        densities={[1, 2, 3]}
+        loading="eager"
+        class="h-[56px] w-auto"
+      />
+    </a>
+
+    <nav aria-label={t.nav.label} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.page === page ? 'page' : undefined}
+                class="flex min-h-11 items-center rounded-button px-3 font-semibold text-text-soft hover:bg-surface hover:text-text aria-[current]:text-flag"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden lg:block">
+      <LanguageSwitcher locale={locale} page={page} variant="dropdown" />
+    </div>
+
+    <a
+      href={site.playStoreUrl}
+      target="_blank"
+      rel="noopener"
+      class="bevel flex min-h-11 items-center gap-2 rounded-button bg-primary px-4 font-semibold text-white hover:bg-primary-hover active:translate-y-px max-[20rem]:px-2"
+    >
+      <Icon name="download" />
+      <span class="max-[20rem]:sr-only">{t.nav.getApp}</span>
+      <span class="sr-only">({t.common.playStoreAlt}, {t.common.opensInNewTab})</span>
+    </a>
+
+    <details class="lg:hidden" data-dismissable>
+      <summary
+        class="flex size-11 items-center justify-center rounded-button border border-border-strong hover:bg-surface"
+      >
+        <Icon name="menu" class="size-6" />
+        <span class="sr-only">{t.nav.openMenu}</span>
+      </summary>
+      <div
+        class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-border-strong bg-surface"
+      >
+        <div class="container-page py-4">
+          <nav aria-label={t.nav.label}>
+            <ul class="mb-4">
+              {
+                links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={link.page === page ? 'page' : undefined}
+                      class="flex min-h-11 items-center rounded-cell px-3 font-semibold hover:bg-surface-raised aria-[current]:text-flag"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <LanguageSwitcher locale={locale} page={page} variant="list" />
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Os menus são <details> e funcionam sem script; aqui só o fechamento.
+  const menus = document.querySelectorAll<HTMLDetailsElement>(
+    'details[data-dismissable]',
+  );
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    for (const menu of menus) {
+      if (!menu.contains(target) || target.closest('a')) menu.open = false;
+    }
+  });
+</script>

@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/brand/logo.png';
+import scenery from '@/assets/brand/scenery.png';
+import PhoneFrame from '@/components/ui/PhoneFrame.astro';
+import PlayStoreBadge from '@/components/ui/PlayStoreBadge.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale).hero;
+---
+
+<section class="relative isolate overflow-hidden">
+  <Image
+    src={scenery}
+    alt=""
+    widths={[640, 960, 1312]}
+    sizes="100vw"
+    format="webp"
+    quality={70}
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 size-full object-cover object-bottom"
+  />
+  <div
+    class="absolute inset-0 -z-10 bg-linear-to-b from-bg/90 via-bg/80 to-bg lg:bg-linear-to-r lg:from-bg/95 lg:via-bg/80 lg:to-bg/50"
+  >
+  </div>
+
+  <div
+    class="container-page grid items-center gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:py-12"
+  >
+    <div class="min-w-0 text-center lg:text-left">
+      <Image
+        src={logo}
+        alt={site.name}
+        widths={[240, 360, 480, 677]}
+        sizes="(min-width: 64rem) 19rem, 13rem"
+        loading="eager"
+        class="mx-auto h-auto w-52 max-w-full lg:mx-0 lg:w-76"
+      />
+      <h1 class="mt-4 text-display">{t.title}</h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-text-soft lg:mx-0">
+        {t.subtitle}
+      </p>
+      <div
+        class="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+      >
+        <PlayStoreBadge locale={locale} />
+        <a
+          href="#demo"
+          class="inline-flex min-h-12 items-center rounded-button border border-border-strong px-5 font-semibold hover:bg-surface"
+        >
+          {t.tryIt}
+        </a>
+      </div>
+    </div>
+
+    <div class="mx-auto flex w-full max-w-md items-start justify-center gap-4">
+      <PhoneFrame
+        locale={locale}
+        screen="menu"
+        alt={t.menuScreenAlt}
+        eager
+        class="w-1/2"
+      />
+      <PhoneFrame
+        locale={locale}
+        screen="game-dark"
+        alt={t.gameScreenAlt}
+        eager
+        class="mt-10 w-1/2"
+      />
+    </div>
+  </div>
+</section>

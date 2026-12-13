@@ -1,0 +1,69 @@
+---
+import PlayableDemo from '@/components/demo/PlayableDemo.astro';
+import DownloadCTA from '@/components/sections/DownloadCTA.astro';
+import FactStrip from '@/components/sections/FactStrip.astro';
+import FAQList from '@/components/sections/FAQList.astro';
+import Features from '@/components/sections/Features.astro';
+import Hero from '@/components/sections/Hero.astro';
+import JsonLd from '@/components/layout/JsonLd.astro';
+import ScreenshotGallery from '@/components/sections/ScreenshotGallery.astro';
+import { site } from '@/config/site';
+import { localeMeta, type Locale } from '@/i18n/config';
+import { getDictionary, getLocalePaths, localizedPath } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = getDictionary(locale);
+
+// Só dados verificáveis: sem avaliações, notas ou número de downloads.
+const app = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: site.name,
+  description: t.meta.home.description,
+  url: new URL(localizedPath(locale, 'home'), Astro.site).href,
+  image: new URL(`/og/${locale}.jpg`, Astro.site).href,
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Android',
+  inLanguage: localeMeta[locale].lang,
+  installUrl: site.playStoreUrl,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  author: {
+    '@type': 'Organization',
+    name: site.developer,
+    url: site.developerUrl,
+  },
+};
+---
+
+<BaseLayout locale={locale} page="home">
+  <JsonLd slot="head" data={app} />
+  <Hero locale={locale} />
+  <FactStrip locale={locale} />
+  <PlayableDemo locale={locale} />
+  <Features locale={locale} />
+  <ScreenshotGallery locale={locale} />
+
+  <section class="border-t border-border py-16" aria-labelledby="faq-title">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-title" class="mb-8 text-center text-h2">
+        {t.faqTeaser.title}
+      </h2>
+      <FAQList
+        items={[t.faq.items.price, t.faq.items.offline, t.faq.items.firstTap]}
+      />
+      <p class="mt-6 text-center">
+        <a
+          href={localizedPath(locale, 'faq')}
+          class="inline-flex min-h-11 items-center rounded-cell font-semibold text-link hover:underline"
+        >
+          {t.faqTeaser.all}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <DownloadCTA locale={locale} />
+</BaseLayout>

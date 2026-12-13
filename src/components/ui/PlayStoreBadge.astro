@@ -1,0 +1,24 @@
+---
+// Botão de texto provisório: trocar pelo selo oficial quando as imagens forem baixadas.
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale);
+---
+
+<a
+  href={site.playStoreUrl}
+  target="_blank"
+  rel="noopener"
+  class="bevel inline-flex min-h-12 max-w-full items-center gap-3 rounded-button bg-primary px-5 py-3 font-semibold text-white hover:bg-primary-hover active:translate-y-px"
+>
+  <Icon name="download" />
+  <span class="min-w-0 wrap-anywhere">{t.common.playStoreAlt}</span>
+  <span class="sr-only">({t.common.opensInNewTab})</span>
+</a>

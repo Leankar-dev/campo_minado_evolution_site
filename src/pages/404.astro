@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/montserrat';
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { defaultLocale, localeMeta, locales } from '@/i18n/config';
+import { getDictionary, localizedPath } from '@/i18n/utils';
+
+// O GitHub Pages tem um único 404.html: as quatro versões vão nele,
+// e o script mostra a do idioma do caminho.
+const titles = Object.fromEntries(
+  locales.map((l) => [l, getDictionary(l).meta.notFound.title]),
+);
+---
+
+<!doctype html>
+<html lang={localeMeta[defaultLocale].lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{getDictionary(defaultLocale).meta.notFound.title}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body data-titles={JSON.stringify(titles)}>
+    {
+      locales.map((l) => {
+        const t = getDictionary(l);
+        return (
+          <div
+            class="flex min-h-dvh flex-col"
+            lang={localeMeta[l].lang}
+            data-locale={l}
+            hidden={l !== defaultLocale}
+          >
+            <Header locale={l} page="home" />
+            <main class="container-page flex flex-1 flex-col items-center justify-center py-20 text-center">
+              <span class="bevel flex size-24 items-center justify-center rounded-card bg-mine text-bg">
+                <Icon name="mine" class="size-14" />
+              </span>
+              <h1 class="mt-6 text-display">{t.notFound.title}</h1>
+              <p class="mt-3 text-lg text-text-soft">{t.notFound.text}</p>
+              <div class="mt-8 flex flex-wrap justify-center gap-3">
+                <a
+                  href={localizedPath(l, 'home')}
+                  class="bevel inline-flex min-h-12 items-center rounded-button bg-primary px-5 font-semibold text-white hover:bg-primary-hover"
+                >
+                  {t.notFound.home}
+                </a>
+                <a
+                  href={localizedPath(l, 'faq')}
+                  class="inline-flex min-h-12 items-center rounded-button border border-border-strong px-5 font-semibold hover:bg-surface"
+                >
+                  {t.notFound.faq}
+                </a>
+              </div>
+            </main>
+            <Footer locale={l} page="home" />
+          </div>
+        );
+      })
+    }
+    <script>
+      const prefix = location.pathname.split('/')[1];
+      const target = document.querySelector<HTMLElement>(
+        `[data-locale="${CSS.escape(prefix ?? '')}"]`,
+      );
+      if (target) {
+        for (const block of document.querySelectorAll<HTMLElement>('[data-locale]')) {
+          block.hidden = block !== target;
+        }
+        const titles = JSON.parse(document.body.dataset.titles ?? '{}');
+        document.title = titles[target.dataset.locale!];
+        document.documentElement.lang = target.lang;
+      }
+    </script>
+  </body>
+</html>

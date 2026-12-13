@@ -1,0 +1,61 @@
+---
+import { localeMeta, locales, type Locale } from '@/i18n/config';
+import { getDictionary, localizedPath, type Page } from '@/i18n/utils';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  variant: 'dropdown' | 'list';
+}
+
+const { locale, page, variant } = Astro.props;
+const t = getDictionary(locale);
+---
+
+{
+  variant === 'dropdown' ? (
+    <details class="relative" data-dismissable>
+      <summary class="flex min-h-11 items-center gap-1.5 rounded-button px-3 text-sm font-semibold text-text-soft hover:bg-surface hover:text-text">
+        <Icon name="globe" />
+        <span class="sr-only">{t.nav.language}: </span>
+        <span>{localeMeta[locale].label}</span>
+        <Icon name="chevron" class="size-4" />
+      </summary>
+      <ul class="absolute right-0 z-10 mt-2 min-w-40 rounded-button border border-border-strong bg-surface p-1">
+        {locales.map((l) => (
+          <li>
+            <a
+              href={localizedPath(l, page)}
+              lang={localeMeta[l].lang}
+              hreflang={localeMeta[l].lang}
+              aria-current={l === locale ? 'true' : undefined}
+              class="flex min-h-11 items-center rounded-cell px-3 hover:bg-surface-raised aria-[current]:font-semibold aria-[current]:text-flag"
+            >
+              {localeMeta[l].label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <div>
+      <p class="px-3 text-sm text-text-muted">{t.nav.language}</p>
+      <ul class="grid grid-cols-2 gap-1">
+        {locales.map((l) => (
+          <li>
+            <a
+              href={localizedPath(l, page)}
+              lang={localeMeta[l].lang}
+              hreflang={localeMeta[l].lang}
+              aria-current={l === locale ? 'true' : undefined}
+              class="flex min-h-11 items-center rounded-cell px-3 hover:bg-surface-raised aria-[current]:font-semibold aria-[current]:text-flag"
+            >
+              {localeMeta[l].label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

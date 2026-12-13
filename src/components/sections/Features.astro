@@ -1,0 +1,72 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import PhoneFrame from '@/components/ui/PhoneFrame.astro';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/utils';
+import FeatureShowcase from './FeatureShowcase.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale).features;
+const phone = 'w-full max-w-60';
+---
+
+<section id="features" class="border-t border-border py-16" aria-labelledby="features-title">
+  <div class="container-page space-y-20">
+    <h2 id="features-title" class="text-center text-h2">{t.title}</h2>
+
+    <FeatureShowcase title={t.challenges.title} text={t.challenges.text}>
+      <PhoneFrame locale={locale} screen="menu" alt={t.challenges.alt} class={phone} />
+    </FeatureShowcase>
+
+    <FeatureShowcase title={t.safeStart.title} text={t.safeStart.text} reverse>
+      <PhoneFrame locale={locale} screen="opening" alt={t.safeStart.alt} class={phone} />
+    </FeatureShowcase>
+
+    <FeatureShowcase title={t.flags.title} text={t.flags.text}>
+      <PhoneFrame locale={locale} screen="flags" alt={t.flags.alt} class={phone} />
+    </FeatureShowcase>
+
+    <FeatureShowcase title={t.tutorial.title} text={t.tutorial.text} reverse>
+      <PhoneFrame locale={locale} screen="tutorial" alt={t.tutorial.alt} class={phone} />
+    </FeatureShowcase>
+
+    <FeatureShowcase title={t.stats.title} text={t.stats.text}>
+      <ul class="grid w-full max-w-sm grid-cols-2 gap-x-6 max-[20rem]:grid-cols-1">
+        {
+          [t.stats.wins, t.stats.losses, t.stats.rate, t.stats.best].map(
+            (label) => (
+              <li class="border-t-2 border-flag py-6 text-center font-display text-lg font-bold">
+                {label}
+              </li>
+            ),
+          )
+        }
+      </ul>
+    </FeatureShowcase>
+
+    <FeatureShowcase title={t.themes.title} text={t.themes.text} reverse>
+      <div class="flex w-full max-w-md items-start justify-center gap-4">
+        <PhoneFrame locale={locale} screen="menu" alt={t.themes.altDark} class="w-1/2" />
+        <PhoneFrame locale={locale} screen="menu-light" alt={t.themes.altLight} class="w-1/2" />
+      </div>
+    </FeatureShowcase>
+
+    <div class="reveal rounded-card border border-border bg-surface p-6 md:p-8">
+      <h3 class="text-center text-xl">{t.more.title}</h3>
+      <ul class="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-3">
+        {
+          [t.more.languages, t.more.haptics, t.more.screenReader].map((item) => (
+            <li class="flex items-center gap-2 md:justify-center">
+              <Icon name="check" class="size-5 shrink-0 text-flag" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

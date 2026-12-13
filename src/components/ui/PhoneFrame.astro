@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import { getScreen, type Screen } from '@/assets/screens';
+import type { Locale } from '@/i18n/config';
+
+interface Props {
+  locale: Locale;
+  screen: Screen;
+  alt: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { locale, screen, alt, eager = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'rounded-[2rem] border border-border-strong bg-black p-1.5 shadow-2xl shadow-black/50',
+    className,
+  ]}
+>
+  <Picture
+    src={getScreen(locale, screen)}
+    alt={alt}
+    formats={['avif', 'webp']}
+    widths={[240, 360, 480, 720]}
+    sizes="(min-width: 64rem) 18rem, 70vw"
+    loading={eager ? 'eager' : 'lazy'}
+    class="block h-auto w-full rounded-[1.6rem]"
+  />
+</div>

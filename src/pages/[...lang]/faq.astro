@@ -1,0 +1,85 @@
+---
+import JsonLd from '@/components/layout/JsonLd.astro';
+import DownloadCTA from '@/components/sections/DownloadCTA.astro';
+import FAQList from '@/components/sections/FAQList.astro';
+import { site } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { faqGroups } from '@/i18n/faq';
+import { getDictionary, getLocalePaths, localizedPath } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const t = getDictionary(locale);
+const links = {
+  download: { href: site.playStoreUrl, label: t.common.playStoreAlt },
+  report: { href: localizedPath(locale, 'support'), label: t.nav.support },
+};
+const groups = Object.entries(faqGroups).map(([id, keys]) => ({
+  id,
+  title: t.faq.categories[id as keyof typeof faqGroups],
+  items: keys.map((key) => ({
+    ...t.faq.items[key],
+    link: links[key as keyof typeof links],
+  })),
+}));
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((group) =>
+    group.items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  ),
+};
+---
+
+<BaseLayout locale={locale} page="faq">
+  <JsonLd slot="head" data={faqPage} />
+  <div class="container-page max-w-3xl py-12">
+    <h1 class="text-center text-display">{t.faq.title}</h1>
+
+    <nav aria-label={t.faq.categoriesLabel} class="mt-8">
+      <ul class="flex flex-wrap justify-center gap-2">
+        {
+          groups.map((group) => (
+            <li>
+              <a
+                href={`#${group.id}`}
+                class="flex min-h-11 items-center rounded-button border border-border-strong px-4 text-sm font-semibold hover:bg-surface"
+              >
+                {group.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      groups.map((group) => (
+        <section id={group.id} class="mt-10" aria-labelledby={`${group.id}-title`}>
+          <h2 id={`${group.id}-title`} class="mb-4 text-2xl">
+            {group.title}
+          </h2>
+          <FAQList items={group.items} />
+        </section>
+      ))
+    }
+
+    <p class="mt-12 text-center text-text-soft">
+      {t.faq.notFound}
+      <a
+        href={localizedPath(locale, 'support')}
+        class="ml-1 inline-flex min-h-11 items-center rounded-cell font-semibold text-link underline"
+      >
+        {t.faq.contact}
+      </a>
+    </p>
+  </div>
+
+  <DownloadCTA locale={locale} />
+</BaseLayout>
