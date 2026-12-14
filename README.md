@@ -2,15 +2,15 @@
 
 Site oficial do aplicativo **Campo Minado Evolution**, desenvolvido por [Leankar.dev](https://leankar.dev).
 
+**Site:** <https://campominadoevolution.leankar.dev>
+
 [Baixar o app na Google Play](https://play.google.com/store/apps/details?id=leankar.dev.campo_minado_evolution)
 
 O site é estático e tem:
 
 - Página inicial com apresentação do jogo, capturas de tela e uma demonstração jogável (6×6, 5 minas) por mouse, toque e teclado.
-- FAQ, suporte, política de privacidade e página 404.
+- FAQ, suporte e página 404. A nova política de privacidade ainda não está publicada; o site aponta para a atual.
 - Quatro idiomas: português (padrão), inglês, espanhol e italiano.
-
-> **Situação:** o site ainda não foi publicado. Veja as [pendências](#pendências-para-publicação).
 
 ## Tecnologias
 
@@ -66,20 +66,22 @@ A variável de ambiente `SITE_URL` define o endereço usado em canonical, `hrefl
 PowerShell:
 
 ```powershell
-$env:SITE_URL = 'https://subdominio.exemplo.dev'; npm run build
+$env:SITE_URL = 'https://campominadoevolution.leankar.dev'; npm run build
 ```
 
 Bash:
 
 ```sh
-SITE_URL=https://subdominio.exemplo.dev npm run build
+SITE_URL=https://campominadoevolution.leankar.dev npm run build
 ```
-
-Na publicação, o endereço vem da variável `SITE_URL` do repositório (*Settings > Secrets and variables > Actions > Variables*).
 
 ### Publicação
 
-O workflow [deploy.yml](.github/workflows/deploy.yml) roda os testes em cada push e pull request para `main`. Na `main`, ele também publica no GitHub Pages, desde que `SITE_URL` esteja definida.
+O workflow [deploy.yml](.github/workflows/deploy.yml) roda os testes em cada push e pull request para `main`. Na `main`, ele também publica no GitHub Pages. Se algum teste falhar, a versão no ar continua.
+
+Na publicação, o endereço vem da variável `SITE_URL` do repositório (*Settings > Secrets and variables > Actions > Variables*). Sem ela, nada é publicado. O domínio personalizado fica em *Settings > Pages*, e o DNS é um registro `CNAME` de `campominadoevolution` para `leankar-dev.github.io`.
+
+Para publicar sem um novo commit, use *Actions > Testes e publicação > Run workflow*.
 
 ### Dados do produto
 
@@ -115,9 +117,7 @@ O português fica na raiz (`/`); os demais usam prefixo (`/en/`, `/es/`, `/it/`)
 
 A origem das imagens copiadas do app está em [src/assets/ORIGIN.md](src/assets/ORIGIN.md).
 
-## Pendências para publicação
+## Pendências
 
 - Aprovar a nova política de privacidade.
-- Definir o subdomínio.
-- Configurar o GitHub Pages (fonte, domínio personalizado e variável `SITE_URL`) e o DNS.
 - Fazer capturas de tela em inglês, espanhol e italiano (hoje usam as de português).
