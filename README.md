@@ -88,7 +88,7 @@ Para publicar sem um novo commit, use *Actions > Testes e publicação > Run wor
 Ficam em `src/config/site.ts`: links, e-mail de suporte e duas chaves que impedem publicar conteúdo incompleto:
 
 - `privacyApproved`: enquanto for `false`, a página `/privacy/` não é gerada no build (só aparece no `npm run dev`, para revisão) e os links apontam para a política já publicada.
-- `youtubeId`: enquanto estiver vazio, a seção de vídeo não aparece.
+- `video`: arquivo e imagem de capa em `public/video/`, com a data e a duração usadas nos dados estruturados. O navegador só baixa o vídeo depois do clique.
 
 ## Estrutura
 

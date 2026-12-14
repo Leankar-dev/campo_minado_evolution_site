@@ -7,6 +7,7 @@ import Features from '@/components/sections/Features.astro';
 import Hero from '@/components/sections/Hero.astro';
 import JsonLd from '@/components/layout/JsonLd.astro';
 import ScreenshotGallery from '@/components/sections/ScreenshotGallery.astro';
+import VideoSection from '@/components/sections/VideoSection.astro';
 import { site } from '@/config/site';
 import { localeMeta, type Locale } from '@/i18n/config';
 import { getDictionary, getLocalePaths, localizedPath } from '@/i18n/utils';
@@ -35,6 +36,16 @@ const app = {
     name: site.developer,
     url: site.developerUrl,
   },
+  video: {
+    '@type': 'VideoObject',
+    name: t.video.label,
+    description: t.video.description,
+    thumbnailUrl: new URL(site.video.poster, Astro.site).href,
+    contentUrl: new URL(site.video.src, Astro.site).href,
+    uploadDate: site.video.uploadDate,
+    duration: site.video.duration,
+    inLanguage: 'pt-BR',
+  },
 };
 ---
 
@@ -45,6 +56,7 @@ const app = {
   <PlayableDemo locale={locale} />
   <Features locale={locale} />
   <ScreenshotGallery locale={locale} />
+  <VideoSection locale={locale} />
 
   <section class="border-t border-border py-16" aria-labelledby="faq-title">
     <div class="container-page max-w-3xl">

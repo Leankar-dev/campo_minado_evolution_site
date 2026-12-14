@@ -185,7 +185,7 @@ const en: Dictionary = {
     items: {
       download: {
         question: 'Where do I download the game?',
-        answer: 'On Google Play, using the button on this site.',
+        answer: 'On Google Play, using the button on this site. The game requires Android 7.0 or later.',
       },
       price: {
         question: 'Is the game free?',
@@ -256,6 +256,13 @@ const en: Dictionary = {
         answer: 'See the Support page for what to include and how to get in touch.',
       },
     },
+  },
+  video: {
+    title: 'See it in action',
+    label: 'Campo Minado Evolution presentation video',
+    description: 'An overview of the game: difficulty levels, how to play and app features.',
+    spokenLanguage: 'The video is in Portuguese.',
+    fallback: 'Your browser cannot play this video.',
   },
   faqTeaser: {
     title: 'Frequently asked questions',

@@ -14,6 +14,24 @@ test('FAQ lista as perguntas por categoria e abre a resposta', async ({
   expect(violations).toEqual([]);
 });
 
+test('o vídeo só é baixado depois do clique', async ({ page, request }) => {
+  const requested: string[] = [];
+  page.on('request', (r) => requested.push(r.url()));
+  await page.goto('/en/');
+  const video = page.locator('#video video');
+  await video.scrollIntoViewIfNeeded();
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(page.getByText('The video is in Portuguese.')).toBeVisible();
+  expect(requested.filter((url) => url.endsWith('.mp4'))).toEqual([]);
+
+  for (const path of [
+    await video.getAttribute('poster'),
+    await video.locator('source').getAttribute('src'),
+  ]) {
+    expect((await request.get(path!)).status(), path!).toBe(200);
+  }
+});
+
 test('suporte mostra o e-mail e prepara o assunto', async ({ page }) => {
   await page.goto('/it/support/');
   await expect(page.getByText('leankar.dev@gmail.com')).toBeVisible();

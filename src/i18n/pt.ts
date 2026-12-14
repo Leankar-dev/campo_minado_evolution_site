@@ -183,7 +183,7 @@ const pt = {
     items: {
       download: {
         question: 'Onde baixo o jogo?',
-        answer: 'Na Google Play, pelo botão deste site.',
+        answer: 'Na Google Play, pelo botão deste site. O jogo requer Android 7.0 ou superior.',
       },
       price: {
         question: 'O jogo é gratuito?',
@@ -254,6 +254,13 @@ const pt = {
         answer: 'Veja a página de Suporte, com o que informar e o contato.',
       },
     },
+  },
+  video: {
+    title: 'Veja em ação',
+    label: 'Vídeo de apresentação do Campo Minado Evolution',
+    description: 'Apresentação do jogo: dificuldades, como se joga e recursos do app.',
+    spokenLanguage: 'O vídeo está em português.',
+    fallback: 'Seu navegador não reproduz este vídeo.',
   },
   faqTeaser: {
     title: 'Perguntas frequentes',
