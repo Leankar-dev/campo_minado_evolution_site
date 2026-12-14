@@ -75,6 +75,12 @@ Bash:
 SITE_URL=https://subdominio.exemplo.dev npm run build
 ```
 
+Na publicação, o endereço vem da variável `SITE_URL` do repositório (*Settings > Secrets and variables > Actions > Variables*).
+
+### Publicação
+
+O workflow [deploy.yml](.github/workflows/deploy.yml) roda os testes em cada push e pull request para `main`. Na `main`, ele também publica no GitHub Pages, desde que `SITE_URL` esteja definida.
+
 ### Dados do produto
 
 Ficam em `src/config/site.ts`: links, e-mail de suporte e duas chaves que impedem publicar conteúdo incompleto:
@@ -113,5 +119,5 @@ A origem das imagens copiadas do app está em [src/assets/ORIGIN.md](src/assets/
 
 - Aprovar a nova política de privacidade.
 - Definir o subdomínio.
-- Preparar o GitHub Pages: workflow de publicação, domínio personalizado e DNS.
+- Configurar o GitHub Pages (fonte, domínio personalizado e variável `SITE_URL`) e o DNS.
 - Fazer capturas de tela em inglês, espanhol e italiano (hoje usam as de português).
