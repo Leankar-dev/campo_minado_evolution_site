@@ -71,6 +71,22 @@ test('menu do celular abre, navega e fecha pelo teclado', async ({ page }) => {
   await expect(toggle).toBeFocused();
 });
 
+test('a logo da Leankar.dev leva ao site principal no idioma', async ({
+  page,
+}) => {
+  for (const [path, target] of [
+    ['/', 'https://leankar.dev/'],
+    ['/en/faq/', 'https://leankar.dev/en/'],
+    ['/es/', 'https://leankar.dev/es/'],
+    ['/it/', 'https://leankar.dev/en/'],
+  ]) {
+    await page.goto(path);
+    await expect(
+      page.locator('header').getByRole('link', { name: 'Leankar.dev', exact: true }),
+    ).toHaveAttribute('href', target);
+  }
+});
+
 test('download aponta para a ficha oficial', async ({ page }) => {
   await page.goto('/en/');
   for (const link of await page.locator('a[href*="play.google.com"]').all()) {

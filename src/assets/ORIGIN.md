@@ -9,6 +9,8 @@ Copiados do projeto Flutter `campo_minado_evolution`, sem alterar os originais.
 | `public/icons/*.png` | `assets/images/logos/b/web/` |
 | `src/assets/brand/scenery.png` | `assets/images/menu_screen/background_menu_screen.png`, cortado à direita para retirar a marca em forma de estrela |
 
+`src/assets/brand/leankar.webp` é cópia de `assets/logos/logo_leankar-192.webp`, do repositório do site principal.
+
 ## Telas (provisórias)
 
 `src/assets/screens/pt/` são recortes da tela do celular das imagens da loja em `docs/google_play/assets_mobile/`, sem o texto de divulgação. Trocar por capturas reais, por idioma, quando houver. Idiomas sem capturas usam as de `pt`.

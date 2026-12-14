@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import leankar from '@/assets/brand/leankar.webp';
 import logo from '@/assets/brand/logo.png';
 import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/config/site';
@@ -14,6 +15,12 @@ interface Props {
 
 const { locale, page } = Astro.props;
 const t = getDictionary(locale);
+const mainSitePath: Record<Locale, string> = {
+  pt: '/',
+  en: '/en/',
+  es: '/es/',
+  it: '/en/',
+};
 const links = [
   { label: t.nav.demo, href: localizedPath(locale, 'home', 'demo') },
   { label: t.nav.features, href: localizedPath(locale, 'home', 'features') },
@@ -25,9 +32,25 @@ const links = [
 <header class="sticky top-0 z-20 border-b border-border bg-bg/95 backdrop-blur">
   <!-- "max-[20rem]" só vale com o texto ampliado: rem segue a fonte do navegador. -->
   <div class="container-page flex h-18 items-center gap-2 max-[20rem]:gap-1">
+    <!-- O site principal não tem italiano; quem lê em italiano vai para o inglês. -->
+    <a
+      href={new URL(mainSitePath[locale], site.developerUrl).href}
+      class="flex size-[44px] shrink-0 items-center justify-center rounded-cell"
+    >
+      <Image
+        src={leankar}
+        alt={site.developer}
+        height={40}
+        width={40}
+        densities={[1, 2, 3]}
+        loading="eager"
+        class="size-[40px] rounded-cell"
+      />
+    </a>
+
     <a
       href={localizedPath(locale, 'home')}
-      class="mr-auto shrink-0 rounded-cell"
+      class="mr-auto shrink-0 rounded-cell border-l border-border-strong pl-2 max-[20rem]:pl-1"
     >
       <Image
         src={logo}
@@ -36,7 +59,7 @@ const links = [
         width={103}
         densities={[1, 2, 3]}
         loading="eager"
-        class="h-[56px] w-auto"
+        class="h-[44px] w-auto sm:h-[56px]"
       />
     </a>
 
@@ -66,10 +89,10 @@ const links = [
       href={site.playStoreUrl}
       target="_blank"
       rel="noopener"
-      class="bevel flex min-h-11 items-center gap-2 rounded-button bg-primary px-4 font-semibold text-white hover:bg-primary-hover active:translate-y-px max-[20rem]:px-2"
+      class="bevel flex min-h-11 items-center gap-2 rounded-button bg-primary px-4 font-semibold text-white hover:bg-primary-hover active:translate-y-px max-[22rem]:px-3 max-[20rem]:px-2"
     >
       <Icon name="download" />
-      <span class="max-[20rem]:sr-only">{t.nav.getApp}</span>
+      <span class="max-[22rem]:sr-only">{t.nav.getApp}</span>
       <span class="sr-only">({t.common.playStoreAlt}, {t.common.opensInNewTab})</span>
     </a>
 
