@@ -6,6 +6,7 @@ import {
   getDictionary,
   localizedPath,
   privacyHref,
+  sitePrivacyUrl,
   type Page,
 } from '@/i18n/utils';
 
@@ -22,6 +23,7 @@ const links = [
   { label: t.nav.faq, href: localizedPath(locale, 'faq') },
   { label: t.nav.support, href: localizedPath(locale, 'support') },
   { label: t.footer.privacy, href: privacyHref(locale) },
+  { label: t.footer.sitePrivacy, href: sitePrivacyUrl(locale) },
   { label: t.footer.googlePlay, href: site.playStoreUrl },
 ];
 const linkClass =

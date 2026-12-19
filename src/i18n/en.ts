@@ -46,6 +46,7 @@ const en: Dictionary = {
   footer: {
     tagline: 'Minesweeper by Leankar.dev for Android.',
     privacy: 'Privacy policy',
+    sitePrivacy: 'Website privacy',
     googlePlay: 'Google Play',
     copyright: '© {year} Leankar.dev',
     trademark:

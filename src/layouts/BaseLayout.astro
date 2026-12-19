@@ -7,8 +7,10 @@ import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import SEOHead from '@/components/layout/SEOHead.astro';
+import { site } from '@/config/site';
 import { localeMeta, type Locale } from '@/i18n/config';
 import { getDictionary, type Page } from '@/i18n/utils';
+import { analyticsScript } from '@/lib/analytics';
 
 interface Props {
   locale: Locale;
@@ -32,6 +34,7 @@ const t = getDictionary(locale);
     }
     {noindex && <meta name="robots" content="noindex" />}
     <slot name="head" />
+    <script is:inline set:html={analyticsScript(site.analytics)}></script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a

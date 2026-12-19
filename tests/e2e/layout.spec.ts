@@ -96,3 +96,15 @@ test('download aponta para a ficha oficial', async ({ page }) => {
     );
   }
 });
+
+test('o rodapé leva à privacidade do site no idioma', async ({ page }) => {
+  for (const [path, target] of [
+    ['/', 'https://leankar.dev/privacy.html'],
+    ['/en/', 'https://leankar.dev/en/privacy.html'],
+    ['/es/', 'https://leankar.dev/es/privacy.html'],
+    ['/it/', 'https://leankar.dev/en/privacy.html'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('footer a[href$="privacy.html"]')).toHaveAttribute('href', target);
+  }
+});

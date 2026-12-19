@@ -5,7 +5,7 @@ import logo from '@/assets/brand/logo.png';
 import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/config/site';
 import type { Locale } from '@/i18n/config';
-import { getDictionary, localizedPath, type Page } from '@/i18n/utils';
+import { getDictionary, localizedPath, mainSiteUrl, type Page } from '@/i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
@@ -15,12 +15,6 @@ interface Props {
 
 const { locale, page } = Astro.props;
 const t = getDictionary(locale);
-const mainSitePath: Record<Locale, string> = {
-  pt: '/',
-  en: '/en/',
-  es: '/es/',
-  it: '/en/',
-};
 const links = [
   { label: t.nav.demo, href: localizedPath(locale, 'home', 'demo') },
   { label: t.nav.features, href: localizedPath(locale, 'home', 'features') },
@@ -34,7 +28,7 @@ const links = [
   <div class="container-page flex h-18 items-center gap-2 max-[20rem]:gap-1">
     <!-- O site principal não tem italiano; quem lê em italiano vai para o inglês. -->
     <a
-      href={new URL(mainSitePath[locale], site.developerUrl).href}
+      href={mainSiteUrl(locale)}
       class="flex size-[44px] shrink-0 items-center justify-center rounded-cell"
     >
       <Image

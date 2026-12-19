@@ -44,6 +44,7 @@ const pt = {
   footer: {
     tagline: 'O Campo Minado da Leankar.dev para Android.',
     privacy: 'Política de privacidade',
+    sitePrivacy: 'Privacidade deste site',
     googlePlay: 'Google Play',
     copyright: '© {year} Leankar.dev',
     trademark:

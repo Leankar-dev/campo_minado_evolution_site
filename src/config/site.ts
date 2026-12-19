@@ -2,6 +2,10 @@ export const site = {
   name: 'Campo Minado Evolution',
   developer: 'Leankar.dev',
   developerUrl: 'https://leankar.dev',
+  analytics: {
+    measurementId: 'G-8V438JPJTN',
+    hostname: 'campominadoevolution.leankar.dev',
+  },
   /** O mesmo e-mail exibido no app; publicação autorizada pelo responsável. */
   supportEmail: 'leankar.dev@gmail.com',
   playStoreUrl:

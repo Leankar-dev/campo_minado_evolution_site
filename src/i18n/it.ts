@@ -46,6 +46,7 @@ const it: Dictionary = {
   footer: {
     tagline: 'Il Campo minato di Leankar.dev per Android.',
     privacy: 'Informativa sulla privacy',
+    sitePrivacy: 'Privacy di questo sito (in inglese)',
     googlePlay: 'Google Play',
     copyright: '© {year} Leankar.dev',
     trademark: 'Google Play e il logo di Google Play sono marchi di Google LLC.',

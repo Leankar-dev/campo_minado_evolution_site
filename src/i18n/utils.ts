@@ -20,6 +20,21 @@ export function localizedPath(locale: Locale, page: Page, hash = ''): string {
   return `${prefix}${path}${hash ? `#${hash}` : ''}`;
 }
 
+const mainSitePaths: Record<Locale, string> = {
+  pt: '/',
+  en: '/en/',
+  es: '/es/',
+  it: '/en/',
+};
+
+export function mainSiteUrl(locale: Locale): string {
+  return new URL(mainSitePaths[locale], site.developerUrl).href;
+}
+
+export function sitePrivacyUrl(locale: Locale): string {
+  return new URL('privacy.html', mainSiteUrl(locale)).href;
+}
+
 export function privacyHref(locale: Locale): string {
   return site.privacyApproved
     ? localizedPath(locale, 'privacy')

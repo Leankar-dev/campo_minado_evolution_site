@@ -1,5 +1,5 @@
 ---
-updated: '2026-12-13'
+updated: '2026-12-19'
 ---
 
 Esta política explica como o **Campo Minado Evolution** (“o app”), da **Leankar.dev**, trata dados. O app existe para Android (Google Play) e para Windows. **A versão para Windows não tem anúncios nem SDK de publicidade.**
@@ -74,7 +74,7 @@ O app é destinado ao público geral e não é direcionado a menores de 13 anos.
 
 ## 9. Este site
 
-Este site não usa cookies nem ferramentas de análise e não armazena dados no seu navegador. Ele é hospedado no GitHub Pages, e o GitHub registra o endereço IP dos visitantes por segurança, conforme a [declaração de privacidade do GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement).
+Este site usa o Google Analytics 4 para medir as visitas, e ele grava cookies no seu navegador. Os detalhes estão na [política de privacidade do leankar.dev](https://leankar.dev/privacy.html). O site não tem formulários. Ele é hospedado no GitHub Pages, e o GitHub registra o endereço IP dos visitantes por segurança, conforme a [declaração de privacidade do GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## 10. Alterações e contato
 

@@ -46,6 +46,7 @@ const es: Dictionary = {
   footer: {
     tagline: 'El Buscaminas de Leankar.dev para Android.',
     privacy: 'Política de privacidad',
+    sitePrivacy: 'Privacidad de este sitio',
     googlePlay: 'Google Play',
     copyright: '© {year} Leankar.dev',
     trademark: 'Google Play y el logotipo de Google Play son marcas de Google LLC.',
